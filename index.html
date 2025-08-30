@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Cake</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="confetti"></div>
+    <div class="floating-photos">
+        <div class="floating-photo" style="--rotation: -15deg">
+            <img src="images/Janine 1.jpg" alt="Memory 1">
+        </div>
+        <div class="floating-photo" style="--rotation: 10deg">
+            <img src="images/Janine 2.jpg" alt="Memory 2">
+        </div>
+        <div class="floating-photo" style="--rotation: 5deg">
+            <img src="images/Janine 3.png" alt="Memory 3">
+        </div>
+    </div>
+    <div class="birthday-cake">
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        <div class="cake">
+            <div class="cake-body">
+                <div class="birthday-note">
+                    <h1>Happy 17th Birthday, Janine! 🎉</h1>
+                    
+                    <p>You're the most precious girl I'll ever have. I still remember that time when Ma'am Abalos got mad dahil yung gawang tula ay kinopya sa TikTok, kasalanan talaga ni Jem yun eh HAHAHA. I don't know if you still remember it, pero doon nagsimula yung conversation natin. You asked me if I was okay, and I said I'm fine.</p>
+
+                    <p>Looking back, I'm actually glad na nangyari yun, kasi kung hindi, baka hindi tayo nagkakilala at hindi tayo nag uusap ngayon.</p>
+
+                    <p>I'm really grateful na dumating ka sa buhay ko. You always make my days brighter and I'm so happy every time I see you smile. Thank you for being you, for your kindness, your laughter, and for making me feel na may isang taong laging nandiyan. I hope this birthday brings you as much happiness as you've given me.</p>
+
+                    <p>Keep shining, Janine. You deserve the best in everything, not just today but every day. Always remember na andito lang ako for you, no matter what.</p>
+
+                    <p class="signature">Happy Birthday ulit, and cheers to more memories together! 🎈✨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create confetti effect
+            const confetti = document.querySelector('.confetti');
+            for(let i = 0; i < 100; i++) {
+                const confettiPiece = document.createElement('div');
+                confettiPiece.className = 'confetti-piece';
+                confettiPiece.style.left = Math.random() * 100 + '%';
+                confettiPiece.style.animationDelay = Math.random() * 5 + 's';
+                confettiPiece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confettiPiece.style.backgroundColor = 
+                    ['#ffd700', '#ffffff', '#333333', '#ff69b4', '#4169e1'][Math.floor(Math.random() * 5)];
+                confettiPiece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.appendChild(confettiPiece);
+            }
+        });
+
+        document.querySelector('.cake').addEventListener('click', function() {
+            this.classList.toggle('open');
+            const note = document.querySelector('.birthday-note');
+            note.classList.toggle('visible');
+        });
+    </script>
+</body>
+</html>
